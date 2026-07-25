@@ -1,3 +1,10 @@
+// ============================================================
+// config/db.js
+// ============================================================
+
+require("dotenv").config();
+const { Pool } = require("pg");
+
 const pool = new Pool({
   user: process.env.DB_USER,
   host: process.env.DB_HOST,
@@ -9,3 +16,20 @@ const pool = new Pool({
       ? { rejectUnauthorized: false }
       : false,
 });
+
+pool.on("error", (err) => {
+  console.error("Unexpected PostgreSQL pool error:", err.message);
+});
+
+pool.query("SELECT NOW()")
+  .then(() =>
+    console.log(
+      "✅ Connected to PostgreSQL database:",
+      process.env.DB_DATABASE
+    )
+  )
+  .catch((err) =>
+    console.error("❌ Could not connect to PostgreSQL:", err.message)
+  );
+
+module.exports = pool;
