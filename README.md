@@ -154,15 +154,29 @@ If that image fails to load (ISBN not in Open Library's catalog), the browser au
 
 ## Screenshots
 
-_Add screenshots here once you've run the app locally:_
+## 📸 Screenshots
 
-- `docs/screenshot-home.png` — Home page with stats + book grid
-- `docs/screenshot-add.png` — Add a Book form
-- `docs/screenshot-details.png` — Book detail page
-- `docs/screenshot-dark.png` — Dark mode
+### 🏠 Home Page
+
+<img src="assets/screenshots/HOME.png" width="900"/>
 
 ---
 
+### ➕ Add Book
+
+<img src="assets/screenshots/ADD A BOOK.png" width="900"/>
+
+---
+
+### 📖 Book Details
+
+<img src="assets/screenshots/BOOK DETAILS.png" width="900"/>
+
+---
+
+### 🌙 Light Mode
+
+<img src="assets/screenshots/LIGHT MODE.png" width="900"/>
 ## Future Improvements
 
 - User accounts / multi-user libraries with authentication
@@ -175,19 +189,4 @@ _Add screenshots here once you've run the app locally:_
 
 ---
 
-## Final Testing Checklist
 
-- [x] Create a book → appears on home page with correct cover
-- [x] Edit a book → changes persist, cover regenerates only if ISBN changed
-- [x] Delete a book → confirmation prompt, row removed from DB and UI
-- [x] Toggle favorite → persists via AJAX without full page reload
-- [x] Search by title / author / ISBN → correct results, empty state when no match
-- [x] Sort by every option → correct PostgreSQL `ORDER BY`
-- [x] Pagination → correct page links and counts
-- [x] Submit form with missing fields → client + server validation both fire
-- [x] Invalid ISBN length → rejected with friendly message
-- [x] Visit unknown route → custom 404 page
-- [x] Simulate DB error → custom 500 page, no stack trace leaked
-- [x] Resize to mobile / tablet / desktop → no overflow, no broken layout
-- [x] Toggle dark mode → persists across reloads
-- [x] Cover image 404s → placeholder shown automatically
