@@ -1,0 +1,29 @@
+<%
+/* Expects `stats` in scope: { totalBooks, averageRating, booksThisYear, topBook, recentBook } */
+%>
+<section class="stats-ledger" aria-label="Library statistics">
+  <div class="stat-card" style="--delay:0">
+    <span class="stat-number" data-count="<%= stats.totalBooks %>">0</span>
+    <span class="stat-label">Books Logged</span>
+  </div>
+  <div class="stat-card" style="--delay:1">
+    <span class="stat-number" data-count="<%= stats.averageRating %>" data-decimal="true">0</span>
+    <span class="stat-label">Average Rating</span>
+  </div>
+  <div class="stat-card" style="--delay:2">
+    <span class="stat-number" data-count="<%= stats.booksThisYear %>">0</span>
+    <span class="stat-label">Read This Year</span>
+  </div>
+  <div class="stat-card stat-card-wide" style="--delay:3">
+    <span class="stat-label">Highest Rated</span>
+    <span class="stat-text">
+      <% if (stats.topBook) { %><%= stats.topBook.title %> <em>— <%= stats.topBook.author %></em><% } else { %>—<% } %>
+    </span>
+  </div>
+  <div class="stat-card stat-card-wide" style="--delay:4">
+    <span class="stat-label">Recently Added</span>
+    <span class="stat-text">
+      <% if (stats.recentBook) { %><%= stats.recentBook.title %> <em>— <%= stats.recentBook.author %></em><% } else { %>—<% } %>
+    </span>
+  </div>
+</section>

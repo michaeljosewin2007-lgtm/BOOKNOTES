@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="wrap page-details">
+    <a href="/" class="back-link">← Back to library</a>
+
+    <article class="details-layout">
+      <div class="details-cover">
+        <img
+          src="<%= book.cover_url %>"
+          alt="Cover of <%= book.title %>"
+          onerror="this.onerror=null;this.src='/images/placeholder-cover.svg';this.classList.add('is-placeholder')"
+        >
+        <span class="stamp stamp-large"><%= new Date(book.date_read).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></span>
+      </div>
+
+      <div class="details-content">
+        <div class="details-top">
+          <% if (book.genre) { %><span class="tag"><%= book.genre %></span><% } %>
+          <button class="favorite-btn <%= book.is_favorite ? 'is-active' : '' %>" data-id="<%= book.id %>" aria-label="Toggle favorite">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="<%= book.is_favorite ? 'currentColor' : 'none' %>" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 20.5s-7.5-4.6-10-9.3C.5 7.8 2.3 4.5 5.6 4c2-.3 3.9.6 5 2.2C11.7 4.6 13.6 3.7 15.6 4c3.3.5 5.1 3.8 3.6 7.2-2.5 4.7-10 9.3-10 9.3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <h1 class="details-title"><%= book.title %></h1>
+        <p class="details-author">by <%= book.author %></p>
+
+        <%- include('partials/stars', { rating: book.rating }) %>
+
+        <dl class="details-facts">
+          <div><dt>ISBN</dt><dd><%= book.isbn %></dd></div>
+          <div><dt>Status</dt><dd><%= book.status === 'finished' ? 'Finished' : book.status === 'reading' ? 'Currently reading' : 'Want to read' %></dd></div>
+          <div><dt>Logged</dt><dd><%= new Date(book.created_at).toLocaleDateString() %></dd></div>
+        </dl>
+
+        <% if (book.review) { %>
+          <section class="details-section">
+            <h2>Review</h2>
+            <p class="details-review"><%= book.review %></p>
+          </section>
+        <% } %>
+
+        <% if (book.notes) { %>
+          <section class="details-section">
+            <h2>Notes</h2>
+            <div class="details-notes"><%= book.notes %></div>
+          </section>
+        <% } %>
+
+        <div class="details-actions">
+          <a href="/books/<%= book.id %>/edit" class="btn btn-primary">Edit Entry</a>
+          <button class="btn btn-danger-ghost delete-btn" data-id="<%= book.id %>" data-title="<%= book.title %>" data-redirect="/">Delete</button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <%- include('partials/footer') %>

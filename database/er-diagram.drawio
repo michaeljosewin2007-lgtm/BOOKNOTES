@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-07-24T00:00:00.000Z" agent="BookNotes" version="21.0.0" type="device">
+  <diagram name="Book Notes ER Diagram" id="books-er-diagram">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Table: books -->
+        <mxCell id="books_table" value="books" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fillColor=#EDE9DD;strokeColor=#3A3226;fontStyle=1;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="360" y="120" width="380" height="360" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_id" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;strokeColor=#3A3226;top=0;left=0;right=0;bottom=0;" vertex="1" parent="books_table">
+          <mxGeometry y="30" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cell_id_name" value="id" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;fontStyle=5;portConstraint=eastwest;strokeColor=#3A3226;" vertex="1" parent="row_id">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cell_id_type" value="SERIAL — PRIMARY KEY" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;portConstraint=eastwest;strokeColor=#3A3226;" vertex="1" parent="row_id">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_title" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="60" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_title_n" value="title" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_title">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_title_t" value="VARCHAR(255) NOT NULL" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_title">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_author" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="90" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_author_n" value="author" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_author">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_author_t" value="VARCHAR(255) NOT NULL" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_author">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_isbn" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="120" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_isbn_n" value="isbn" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_isbn">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_isbn_t" value="VARCHAR(30) NOT NULL" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_isbn">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_rating" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="150" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rating_n" value="rating" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_rating">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_rating_t" value="INTEGER CHECK 1-5" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_rating">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_review" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="180" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_review_n" value="review" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_review">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_review_t" value="TEXT" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_review">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_notes" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="210" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_notes_n" value="notes" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_notes">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_notes_t" value="TEXT" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_notes">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_date" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="240" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_date_n" value="date_read" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_date">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_date_t" value="DATE NOT NULL" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_date">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_cover" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="270" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cover_n" value="cover_url" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_cover">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_cover_t" value="TEXT" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_cover">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="row_ts" value="" style="shape=tableRow;horizontal=0;startSize=0;fillColor=none;collapsible=0;dropTarget=0;strokeColor=#3A3226;" vertex="1" parent="books_table">
+          <mxGeometry y="300" width="380" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ts_n" value="created_at / updated_at" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;strokeColor=#3A3226;" vertex="1" parent="row_ts">
+          <mxGeometry width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_ts_t" value="TIMESTAMP DEFAULT NOW()" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;fontColor=#666666;strokeColor=#3A3226;" vertex="1" parent="row_ts">
+          <mxGeometry x="180" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="Single-table design: one row per book. Trigram indexes on title/author support fast ILIKE search. Trigger auto-updates updated_at on every edit." style="text;html=1;align=left;valign=top;whiteSpace=wrap;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="360" y="500" width="380" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

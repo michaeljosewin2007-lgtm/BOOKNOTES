@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="wrap page-form">
+    <a href="/books/<%= book.id %>" class="back-link">← Back to book</a>
+    <h1 class="form-title">Edit Book</h1>
+    <p class="form-sub">Update the entry for <em><%= book.title %></em>.</p>
+
+    <% if (errors && errors.length > 0) { %>
+      <div class="alert alert-error">
+        <strong>Please fix the following:</strong>
+        <ul><% errors.forEach(e => { %><li><%= e %></li><% }) %></ul>
+      </div>
+    <% } %>
+
+    <form action="/books/<%= book.id %>/edit" method="POST" class="book-form" id="book-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="title">Title <span class="req">*</span></label>
+          <input type="text" id="title" name="title" value="<%= book.title %>" required maxlength="255">
+        </div>
+
+        <div class="field">
+          <label for="author">Author <span class="req">*</span></label>
+          <input type="text" id="author" name="author" value="<%= book.author %>" required>
+        </div>
+
+        <div class="field">
+          <label for="isbn">ISBN <span class="req">*</span></label>
+          <input type="text" id="isbn" name="isbn" value="<%= book.isbn %>" required>
+          <span class="field-hint">Changing this regenerates the cover image.</span>
+        </div>
+
+        <div class="field">
+          <label for="genre">Genre</label>
+          <input type="text" id="genre" name="genre" value="<%= book.genre || '' %>">
+        </div>
+
+        <div class="field">
+          <label>Rating <span class="req">*</span></label>
+          <div class="star-input" id="star-input" data-name="rating" data-value="<%= book.rating %>">
+            <% for (let i = 1; i <= 5; i++) { %>
+              <button type="button" class="star-btn" data-value="<%= i %>" aria-label="<%= i %> star">
+                <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8 5.9 21.2l1.5-6.9L2.2 9.6l6.9-.7L12 2.5z" fill="currentColor"/></svg>
+              </button>
+            <% } %>
+            <input type="hidden" name="rating" id="rating-value" value="<%= book.rating %>">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="date_read">Date Read <span class="req">*</span></label>
+          <input type="date" id="date_read" name="date_read" value="<%= new Date(book.date_read).toISOString().split('T')[0] %>" required>
+        </div>
+
+        <div class="field">
+          <label for="status">Reading Status</label>
+          <select id="status" name="status">
+            <option value="finished" <%= book.status === 'finished' ? 'selected' : '' %>>Finished</option>
+            <option value="reading" <%= book.status === 'reading' ? 'selected' : '' %>>Currently Reading</option>
+            <option value="want_to_read" <%= book.status === 'want_to_read' ? 'selected' : '' %>>Want to Read</option>
+          </select>
+        </div>
+
+        <div class="field field-checkbox">
+          <label class="checkbox-label">
+            <input type="checkbox" name="is_favorite" <%= book.is_favorite ? 'checked' : '' %>>
+            Mark as favorite
+          </label>
+        </div>
+      </div>
+
+      <div class="field field-full">
+        <label for="review">Short Review</label>
+        <textarea id="review" name="review" rows="3" maxlength="500"><%= book.review || '' %></textarea>
+      </div>
+
+      <div class="field field-full">
+        <label for="notes">Long Notes</label>
+        <textarea id="notes" name="notes" rows="8"><%= book.notes || '' %></textarea>
+        <span class="field-hint counter-hint"><span id="word-count">0</span> words · ~<span id="read-time">0</span> min read</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="/books/<%= book.id %>" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </main>
+
+  <%- include('partials/footer') %>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="wrap page-home">
+
+    <section class="hero">
+      <p class="eyebrow">A reading ledger</p>
+      <h1>Every book you've read, kept in one quiet shelf.</h1>
+      <p class="hero-sub">Notes, ratings, and reading dates — stamped and filed like a library catalog.</p>
+    </section>
+
+    <%- include('partials/stats', { stats }) %>
+
+    <section class="toolbar">
+      <form class="search-form" action="/" method="GET" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M21 21L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          name="q"
+          id="live-search"
+          placeholder="Search title, author, or ISBN…"
+          value="<%= search %>"
+          autocomplete="off"
+        >
+        <% if (sort && sort !== 'newest') { %><input type="hidden" name="sort" value="<%= sort %>"><% } %>
+      </form>
+
+      <div class="sort-wrap">
+        <label for="sort-select" class="sr-only">Sort books</label>
+        <select id="sort-select" onchange="window.location.href='/?sort=' + this.value + '<%= search ? "&q=" + encodeURIComponent(search) : "" %>'">
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Newest First</option>
+          <option value="oldest" <%= sort === 'oldest' ? 'selected' : '' %>>Oldest First</option>
+          <option value="rating_high" <%= sort === 'rating_high' ? 'selected' : '' %>>Highest Rating</option>
+          <option value="rating_low" <%= sort === 'rating_low' ? 'selected' : '' %>>Lowest Rating</option>
+          <option value="title_az" <%= sort === 'title_az' ? 'selected' : '' %>>Title A–Z</option>
+          <option value="title_za" <%= sort === 'title_za' ? 'selected' : '' %>>Title Z–A</option>
+          <option value="author" <%= sort === 'author' ? 'selected' : '' %>>Author</option>
+          <option value="date_read" <%= sort === 'date_read' ? 'selected' : '' %>>Date Read</option>
+        </select>
+      </div>
+    </section>
+
+    <% if (books.length === 0) { %>
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4.5C4 3.67 4.67 3 5.5 3H12V21H5.5C4.67 21 4 20.33 4 19.5V4.5Z" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M20 4.5C20 3.67 19.33 3 18.5 3H12V21H18.5C19.33 21 20 20.33 20 19.5V4.5Z" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <% if (search) { %>
+          <h3>No books match "<%= search %>"</h3>
+          <p>Try a different title, author, or ISBN.</p>
+          <a href="/" class="btn btn-ghost">Clear search</a>
+        <% } else { %>
+          <h3>Your shelf is empty</h3>
+          <p>Start your library by logging the last book you finished.</p>
+          <a href="/books/add" class="btn btn-primary">Add your first book</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="results-count"><%= total %> book<%= total === 1 ? '' : 's' %> in your library</div>
+      <div class="book-grid" id="book-grid">
+        <% books.forEach(book => { %>
+          <%- include('partials/book-card', { book }) %>
+        <% }) %>
+      </div>
+
+      <% if (totalPages > 1) { %>
+        <nav class="pagination" aria-label="Pagination">
+          <% for (let p = 1; p <= totalPages; p++) { %>
+            <a
+              href="/?page=<%= p %><%= search ? '&q=' + encodeURIComponent(search) : '' %><%= sort !== 'newest' ? '&sort=' + sort : '' %>"
+              class="page-link <%= p === page ? 'active' : '' %>"
+            ><%= p %></a>
+          <% } %>
+        </nav>
+      <% } %>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>

@@ -1,0 +1,11 @@
+<%
+/* Expects `rating` (1-5 integer) in scope. Renders a static row of
+   filled/empty star glyphs — used on cards and detail pages. */
+%>
+<span class="stars" aria-label="<%= rating %> out of 5 stars">
+  <% for (let i = 1; i <= 5; i++) { %>
+    <svg width="14" height="14" viewBox="0 0 24 24" class="<%= i <= rating ? 'star-filled' : 'star-empty' %>" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2.5l2.9 6.4 6.9.7-5.2 4.7 1.5 6.9L12 17.8 5.9 21.2l1.5-6.9L2.2 9.6l6.9-.7L12 2.5z" fill="currentColor"/>
+    </svg>
+  <% } %>
+</span>
