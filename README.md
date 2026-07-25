@@ -4,6 +4,10 @@ A personal book library and review app — save the books you've read, write not
 
 Inspired by [Derek Sivers' book notes](https://sive.rs/book).
 
+# 📚 Book Notes
+
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://booknotes-7lx1.onrender.com)
+
 ---
 
 ## Features
